@@ -32,10 +32,19 @@ orientation = portrait
 fullscreen = 0
 
 # (int) Target Android API, should be as high as possible.
-android.api = 36
+android.api = 34
 
 # (int) Minimum API your APK will support.
 android.minapi = 21
+
+# (int) Android SDK version to use
+android.sdk = 34
+
+# (str) Android NDK version to use
+android.ndk = 25b
+
+# (str) Android build-tools version to use
+android.build_tools_version = 34.0.0
 
 # (bool) Indicate whether the screen should stay awake
 #wakelock = False
