@@ -1,23 +1,59 @@
-
 [app]
 
+# (str) Title of your application
 title = Schach Trainer
+
+# (str) Package name
 package.name = schachtrainer
+
+# (str) Package domain (needed for android packaging)
 package.domain = org.schach
 
+# (str) Source code where the main.py live
 source.dir = .
-source.include_exts = py,png,jpg,kv,atlas
-source.main_ext = py
+
+# (list) Source files to include (let empty to include all the files)
+source.include_exts = py,png,jpg,kv,atlas,json
+
+# (str) Application versioning (method 1)
 version = 0.1
 
-requirements = python3,chess
-android.permissions = INTERNET
+# (list) Application requirements
+# comma separated e.g. requirements = sqlite3,kivy
+requirements = python3,kivy,python-chess
+
+# (list) Permissions
+android.permissions = INTERNET,RECORD_AUDIO
+
+# (str) Supported orientation (one of landscape, sensorLandscape, portrait or all)
 orientation = portrait
-android.api = 33
-android.min_api = 21
+
+# (bool) Indicate if the application should be fullscreen or not
+fullscreen = 0
+
+# (int) Target Android API, should be as high as possible.
+android.api = 36
+
+# (int) Minimum API your APK will support.
+android.minapi = 21
+
+# (bool) Indicate whether the screen should stay awake
+#wakelock = False
+
+# (bool) Android SDK license acceptance
 android.accept_sdk_license = True
-android.build_tools_version = 33.0.2
+
+# (list) The Android archs to build for, choices: armeabi-v7a, arm64-v8a, x86, x86_64
+android.archs = arm64-v8a
+
+# (str) python-for-android bootstrap to use
+p4a.bootstrap = sdl2
+
 
 [buildozer]
+
+# (int) Log level (0 = error only, 1 = info, 2 = debug (with command output))
 log_level = 2
+
+# (int) Display warning if buildozer is run as root (0 = False, 1 = True)
 warn_on_root = 1
